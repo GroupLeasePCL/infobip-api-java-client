@@ -38,6 +38,11 @@ public class SmsAdvancedTextualRequest {
   @SerializedName(SERIALIZED_NAME_TRACKING)
   private SmsTracking tracking = null;
 
+  public static final String SERIALIZED_NAME_URL_OPTIONS = "urlOptions";
+
+  @SerializedName(SERIALIZED_NAME_URL_OPTIONS)
+  private SmsUrlOptions urlOptions = null;
+
   public SmsAdvancedTextualRequest bulkId(String bulkId) {
 
     this.bulkId = bulkId;
@@ -111,6 +116,14 @@ public class SmsAdvancedTextualRequest {
     this.sendingSpeedLimit = sendingSpeedLimit;
   }
 
+  public SmsUrlOptions getUrlOptions() {
+    return urlOptions;
+  }
+
+  public void setUrlOptions(SmsUrlOptions urlOptions) {
+    this.urlOptions = urlOptions;
+  }
+
   public SmsAdvancedTextualRequest tracking(SmsTracking tracking) {
 
     this.tracking = tracking;
@@ -142,7 +155,8 @@ public class SmsAdvancedTextualRequest {
     return Objects.equals(this.bulkId, smsAdvancedTextualRequest.bulkId)
         && Objects.equals(this.messages, smsAdvancedTextualRequest.messages)
         && Objects.equals(this.sendingSpeedLimit, smsAdvancedTextualRequest.sendingSpeedLimit)
-        && Objects.equals(this.tracking, smsAdvancedTextualRequest.tracking);
+        && Objects.equals(this.tracking, smsAdvancedTextualRequest.tracking)
+        && Objects.equals(this.urlOptions, smsAdvancedTextualRequest.urlOptions);
   }
 
   @Override
@@ -158,6 +172,7 @@ public class SmsAdvancedTextualRequest {
     sb.append("    messages: ").append(toIndentedString(messages)).append("\n");
     sb.append("    sendingSpeedLimit: ").append(toIndentedString(sendingSpeedLimit)).append("\n");
     sb.append("    tracking: ").append(toIndentedString(tracking)).append("\n");
+    sb.append("    urlOptions: ").append(toIndentedString(urlOptions)).append("\n");
     sb.append("}");
     return sb.toString();
   }
